@@ -4,37 +4,64 @@
 **Zygisk Native Gaming Engine**  
 Version 1.0.0 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
 
-GAMING TWEAK is a universal, monitoring-first Magisk module. All game-process
-logic is implemented in a native Zygisk library; there are no `service.sh`,
-`post-fs-data.sh`, boot scripts, sysfs tweaks, game memory edits, or runtime hooks.
+GAMING TWEAK is a Zygisk native gaming module that applies real in-process
+tweaks and keeps telemetry only where the Android sandbox offers no safe lever.
+All game-process logic is implemented in a native Zygisk library; there are no
+`service.sh`, `post-fs-data.sh`, boot scripts, sysfs writes, game memory edits,
+or runtime hooks.
 
-## What it does
+## Active tweaks (not read-only)
 
-- **Selective Zygisk initialization** — `system_server`, child zygote processes,
-  blacklisted packages and non-game candidates are skipped. Duplicate
-  initialization in one process is prevented.
-- **Universal engine detection** — inspects `/proc/self/maps` for loaded
-  libraries and validates multiple indicators before enabling any engine:
-  Unity Mono, Unity IL2CPP, Unreal, Godot, Cocos2d-x, native SDL/FMOD/OpenAL
-  games, and other compatible native engines.
-- **CPU engine** — monitors process/thread load and applies only modest `nice`
-  changes to identified main/render/worker threads. Affinity handling can only
-  *broaden* a game thread back to the process CPU mask, never restrict it.
-- **GPU engine** — detects Vulkan/OpenGL ES usage, observes render-thread CPU
-  duty and optionally reads vendor busy counters if the app sandbox permits it.
-  No clocks or drivers are touched.
-- **Memory engine** — tracks RSS/VM/native heap/meminfo/pressure and logs
-  growth trends. It never kills processes, trims game heaps, or touches a GC.
-- **Frame pacing** — uses the official `AChoreographer` NDK API to observe vsync
-  cadence, jitter, stutter events, and display refresh rate (60/90/120 Hz and
-  other supported values). No render-loop hook and no fake FPS claims.
-- **Input responsiveness** — estimates main-thread stall/latency from thread
-  state and frame pacing. Hardware touch sampling rate is never changed.
-- **Thermal guard** — uses official `AThermal` status (API 30+) with a sysfs
-  fallback, and reduces scheduling aggressiveness at MODERATE heat. Thermal
-  protection is never disabled.
-- **Network diagnostics** — read-only procfs connection counters. No VPN,
+These actions change real scheduler, I/O, socket or allocator state:
+
+| Tweak | Applied by | Effect |
+|-------|------------|--------|
+| Launch priority boost | pre-specialize (root) | modest negative `nice` on the app thread that runs specialization |
+| LMK hint | pre-specialize (root) | lower process-wide `oom_score_adj` for the game |
+| Worker deprioritization | post-specialize (app UID) | positive `nice` on worker/job threads |
+| Affinity widening | post-specialize | broaden game threads to the process CPU mask |
+| I/O priority | post-specialize | `IOPRIO_CLASS_BE` level 0 for main/render, 6 for workers |
+| Engine timer slack | post-specialize | `PR_SET_TIMERSLACK` on the native engine thread (per-thread; game threads unchanged) |
+| Socket tuning | post-specialize | `TCP_NODELAY`, `TCP_QUICKACK`, larger `SO_RCVBUF`/`SO_SNDBUF` |
+| Allocator tuning | post-specialize | `M_DECAY_TIME=0` for BATTERY SAVER; `-1` retention on Android 15+ |
+| Adaptive thermal relief | post-specialize | relaxes thread priorities and doubles the sampling interval when hot |
+| Frame/input adaptation | post-specialize | jitter and main-thread stalls widen the worker gap |
+
+The app UID cannot lower `nice` for render or worker threads after
+specialization; those attempts are logged once and reported as `denied` instead
+of being counted as active. The negative-nice call runs earlier, while the
+Zygisk pre-specialize hook still has root, and targets the thread that performs
+specialization; Android's per-thread `nice` semantics mean the framework may
+re-evaluate it later. `oom_score_adj` is process-wide and is the more durable
+part of the launch tweak. On Android 10–14, bionic has no allocator retention
+mode, so the module leaves the platform default untouched and reports `SKIPPED`
+rather than pretending to tune it. GPU clocks, thermal limits and touch-sampling
+hardware remain platform-owned.
+
+## Telemetry (no safe in-process lever)
+
+GPU clocks, thermal limits, touch sampling hardware, display pacing and network
+routing are owned by the platform/kernel, not by an app-UID process. Those are
+observed and reported truthfully; the module does not fake them.
+
+- **Engine detection** — `/proc/self/maps` validation for Unity Mono, Unity
+  IL2CPP, Unreal, Godot, Cocos2d-x and native SDL/FMOD/OpenAL games.
+- **GPU** — Vulkan/OpenGL ES detection, render-thread CPU duty, optional vendor
+  busy counters. Render threads are scheduled by the CPU engine; no clocks or
+  drivers are touched.
+- **Memory** — RSS/VM/native heap/meminfo/pressure plus the allocator decay
+  tweak where the Android version supports it. It never kills processes, trims
+  game heaps, or touches a GC.
+- **Frame pacing** — official `AChoreographer` vsync/jitter/refresh-rate
+  observation driving adaptive scheduling. No render hook, no fake FPS.
+- **Input** — engine-thread timer slack plus main-thread stall/latency estimate.
+  Timer slack is per-thread, so it does not alter game threads; hardware touch
+  sampling rate is never changed.
+- **Thermal** — official `AThermal` status (API 30+) with sysfs fallback.
+  Protection is never disabled; relief happens in the scheduler.
+- **Network** — real socket tuning plus read-only procfs counters. No VPN,
   firewall, routing, packet or ping modification.
+
 - **Four profiles** — BALANCED, PERFORMANCE, GAMING, BATTERY SAVER, with optional
   per-game overrides.
 
@@ -46,12 +73,12 @@ The module does **not**:
 
 - modify game memory, files, logic, anti-cheat, or graphics APIs;
 - hook JNI/PLT functions or replace vendor libraries;
-- disable thermal protection or force clocks;
+- disable thermal protection or force GPU/CPU clocks;
 - promise artificial FPS, ping, or touch-sampling-rate increases;
 - terminate Android system processes or change system services;
 - install boot scripts or shell-based tweak engines.
 
-If a feature cannot be observed safely, it reports `NOT SUPPORTED` and is skipped.
+If a feature cannot be changed safely, it reports `NOT SUPPORTED` and explains why.
 
 ## Installation
 
