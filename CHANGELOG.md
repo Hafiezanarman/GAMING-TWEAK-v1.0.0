@@ -1,0 +1,39 @@
+# Changelog
+
+## v1.0.2 (10002)
+- Added Unreal `TaskGraph` and Unity job-queue worker thread names to the
+  deprioritization matcher.
+- Rebuilt and republished the module so the v1.0.1 installation can detect a
+  newer `versionCode` through the Magisk update channel.
+- Release metadata and changelog URLs refreshed; no safety boundary changed.
+
+## v1.0.1 (10001)
+- Fixed worker deprioritization: the engine now only raises nice, the direction an
+  app UID is allowed to change, and no longer undoes the pre-specialize negative
+  nice inherited by game threads.
+- Pinned the resolved per-game profile so CPU, memory and other engines agree.
+- Corrected allocator behavior and reporting: `M_DECAY_TIME=0` for BATTERY SAVER,
+  retention `-1` on Android 15+, and `SKIPPED` on older Android instead of
+  claiming a change.
+- Moved timer slack to the native engine thread and labeled it accurately; game
+  threads and hardware touch sampling are unchanged.
+- Network status now reports `SKIPPED` when no socket exists yet, and the
+  `/proc/self/net/dev` field bounds check was corrected.
+- WebUI saves config to both the module directory and the saved config path.
+- README, TESTING and status text now separate active tweaks from telemetry.
+
+## v1.0.0 (10000)
+- Initial release of GAMING TWEAK (Zygisk native module).
+- ARM64-v8a, Android 10-17 target, Magisk installer.
+- Real tweaks: pre-specialize launch nice + process-wide oom hint, worker nice,
+  broaden-only affinity, IOPRIO_BE, engine-thread timer slack,
+  TCP_NODELAY/QUICKACK/socket buffers, and bionic allocator decay where
+  supported.
+- Telemetry engines for game/engine detection, GPU, memory, frame pacing,
+  input stalls, thermal status and network counters.
+- Thermal and frame/input adaptation change scheduling pressure and sampling
+  cadence only; platform thermal protection, clocks and touch sampling are never
+  modified.
+- Four profiles, whitelist/blacklist, config validation with safe defaults.
+- Dark purple neon glass WebUI in `webroot/`.
+- Magisk in-app update metadata via `update.json`.
