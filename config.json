@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "profile": "GAMING",
+  "auto_detect": true,
+  "strict_lists": false,
+  "log_level": "INFO",
+  "sample_interval_ms": 400,
+  "cpu_tuning": true,
+  "gpu_monitoring": true,
+  "memory_monitoring": true,
+  "touch_monitoring": true,
+  "frame_pacing": true,
+  "thermal_guard": true,
+  "network_monitoring": true,
+  "per_game_profiles": {
+    "com.mobile.legends": "GAMING",
+    "com.mobilelegends.mi": "GAMING"
+  }
+}
