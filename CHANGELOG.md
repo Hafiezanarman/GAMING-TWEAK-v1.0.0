@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.6 (10006)
+- Added manual game registration in WebUI. Enter a package name and tap
+  **Tambah Manual**; entries are saved to `config/manual_games.txt` in both
+  module and saved-config locations.
+- Manual entries are merged into the whitelist by the native engine and shown
+  together with auto-detected games. Manual chips have a `×` button to remove
+  them.
+- Package names are validated in the UI and in the shell writer; injection is
+  avoided by base64-encoding the value before writing.
+- Existing tweak behavior, safety boundary and config keys are unchanged.
+- Updated release metadata for v1.0.6.
+
 ## v1.0.5 (10005)
 - Consolidated every native implementation from `native/` into a single
   translation unit, `native/engine_performance.cpp`.
