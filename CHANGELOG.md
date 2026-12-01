@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.7 (10007)
+- Redesigned the WebUI with a premium dark-purple glass interface: ambient
+  aurora background, fixed quick-navigation rail, structured hero stats,
+  pipeline strip, grouped controls, richer profile cards, iconized feature
+  matrix and a windowed JSON viewer.
+- Added scroll-spy navigation that highlights the active section.
+- All existing controls, IDs and behavior are preserved; only presentation and
+  navigation changed.
+- Updated release metadata for v1.0.7.
+
 ## v1.0.6 (10006)
 - Added manual game registration in WebUI. Enter a package name and tap
   **Tambah Manual**; entries are saved to `config/manual_games.txt` in both
