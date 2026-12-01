@@ -1,5 +1,30 @@
 # Changelog
 
+## v1.0.9 (10009)
+- Refined the WebUI into a more realistic glass control surface: layered bevel
+  highlights, deeper shadows, subtle scanline/noise texture, reflective stat and
+  profile cards, tactile switches/sliders, custom select chevrons and a softer
+  ambient aurora.
+- Added pointer-following light reflections on panels, stats and profile cards.
+  This is presentation-only; every control ID, data key and config behavior is
+  unchanged.
+- Updated release metadata for v1.0.9.
+
+## v1.0.8 (10008)
+- Added four per-game profile presets: `iOS 18 PRO MAX`, `XIAOMI 18 PRO MAX`,
+  `RED MAGIC 12 PRO` and `POCO F9 ULTRA`.
+- Added a WebUI **Per-Game Profiles** panel to map an Android package to any
+  profile, including the four new presets. Entries are saved to
+  `per_game_profiles` in `config.json` and can be removed from the panel.
+- The new presets only tune the existing safe in-process scheduler, sampling and
+  affinity levers. They do not emulate iOS and do not touch device-specific
+  clocks, thermal limits or touch-sampling hardware. `iOS 18 PRO MAX` is a label
+  only; iOS runtime support is `NOT SUPPORTED`.
+- Profile cards, the global profile selector and the native parser now recognize
+  all eight profiles; malformed or unknown profile config still falls back to
+  safe BALANCED defaults.
+- Updated release metadata for v1.0.8.
+
 ## v1.0.7 (10007)
 - Redesigned the WebUI with a premium dark-purple glass interface: ambient
   aurora background, fixed quick-navigation rail, structured hero stats,

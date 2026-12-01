@@ -2,7 +2,7 @@
 
 **Powered by CJ7**  
 **Zygisk Native Gaming Engine**  
-Version 1.0.7 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
+Version 1.0.9 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
 
 GAMING TWEAK is a Zygisk native gaming module that applies real in-process
 tweaks and keeps telemetry only where the Android sandbox offers no safe lever.
@@ -108,8 +108,23 @@ observed and reported truthfully; the module does not fake them.
 - **Network** — real socket tuning plus read-only procfs counters. No VPN,
   firewall, routing, packet or ping modification.
 
-- **Four profiles** — BALANCED, PERFORMANCE, GAMING, BATTERY SAVER, with optional
-  per-game overrides.
+- **Eight profiles** — BALANCED, PERFORMANCE, GAMING, BATTERY SAVER,
+  `iOS 18 PRO MAX`, `XIAOMI 18 PRO MAX`, `RED MAGIC 12 PRO` and `POCO F9 ULTRA`,
+  with optional per-game overrides.
+
+## Per-game presets
+
+Version 1.0.8 adds a **Per-Game Profiles** panel in the WebUI. Enter an Android
+package name, choose one of the eight profiles, and save. The mapping is written
+to `per_game_profiles` in `config/config.json` and overrides the global profile
+only for that package. Removing a chip deletes the override.
+
+The four new names are conservative scheduler presets, not hardware emulation.
+They use only the existing in-process levers: main/render/worker `nice`, affinity
+widening, sample interval and thermal downgrade policy. They never force clocks,
+change thermal limits, alter touch-sampling hardware, or claim iOS support.
+`iOS 18 PRO MAX` is a label preset; running iOS is `NOT SUPPORTED` because this
+module requires Android with Magisk/Zygisk.
 
 Status lines in logcat use `OK`, `NOT SUPPORTED`, `SKIPPED`, and `FAILED`.
 
@@ -129,7 +144,7 @@ If a feature cannot be changed safely, it reports `NOT SUPPORTED` and explains w
 ## Installation
 
 1. Install Magisk with Zygisk enabled, then reboot.
-2. Flash `GAMING-TWEAK-v1.0.7.zip` in Magisk.
+2. Flash `GAMING-TWEAK-v1.0.9.zip` in Magisk.
 3. Reboot and start a game. The first launch auto-adds a confirmed game.
 4. Watch logs: `adb logcat -s GamingTweak`
 
@@ -155,7 +170,7 @@ Files are installed in the module directory:
 - `config/config.json` — global switches (`auto_add_games` and
   `show_active_notification` included), selected
   profile, log level, per-game profile overrides.
-- `config/profiles.json` — the four profile definitions.
+- `config/profiles.json` — the eight profile definitions.
 - `config/whitelist.txt` — extra game packages.
 - `config/blacklist.txt` — packages to skip.
 - `config/auto_games.txt` — packages added automatically after engine detection.
@@ -175,7 +190,7 @@ cd GAMING-TWEAK
 ```
 
 The script produces `zygisk/arm64-v8a.so` and
-`../GAMING-TWEAK-v1.0.7.zip`, then verifies ELF architecture and the exported
+`../GAMING-TWEAK-v1.0.9.zip`, then verifies ELF architecture and the exported
 `zygisk_module_entry` symbol. On conventional x86_64 hosts it uses the NDK
 clang wrapper; on ARM64 hosts it uses the system clang with the official NDK
 sysroot and static NDK runtime libraries.
@@ -194,12 +209,16 @@ cmake --build build
 
 ## WebUI
 
-`webroot/` provides a premium dark-purple glass interface (HTML/CSS/JS) with an
-ambient aurora background, quick-navigation rail, grouped engine controls,
-iconized feature matrix, selectable profile cards and a windowed JSON viewer.
-Navigation highlights the active section while scrolling. It edits `config.json`
-and the manual game list through supported module WebUI shells (KernelSU/APatch
-`exec` API). In plain browser previews it falls back to local preview/copy mode.
+`webroot/` provides a premium dark-purple glass interface (HTML/CSS/JS) with a
+more realistic material treatment: layered shadows, bevel highlights, subtle
+surface noise, tactile switches/sliders, pointer-following glass reflections and
+an ambient aurora background. It includes a quick-navigation rail, grouped engine
+controls, iconized feature matrix, selectable profile cards, a per-game profile
+editor and a windowed JSON viewer. Navigation highlights the active section while
+scrolling.
+It edits `config.json` and the manual game list through supported module WebUI
+shells (KernelSU/APatch `exec` API). In plain browser previews it falls back to
+local preview/copy mode.
 
 ## Project layout
 
