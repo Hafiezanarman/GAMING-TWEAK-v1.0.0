@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.10 (10010)
+- Added aggressive performance mode (root-level, best-effort): CPU/GPU governor,
+  scheduler tuning, memory swappiness/cache pressure, I/O scheduler, FPSGO,
+  SurfaceFlinger latency properties, and GPU Mali scheduling.
+- Added `aggressive_mode` config switch and WebUI toggle.
+- Renamed native source to `tweak_engine.cpp`.
+- Hardened package validation (lowercase, length, dot rules) and notification
+  icon fallback.
+- Network telemetry now aggregates IPv4 and IPv6.
+- WebUI neon dark-purple runtime styling.
+
 ## v1.0.9 (10009)
 - Refined the WebUI into a more realistic glass control surface: layered bevel
   highlights, deeper shadows, subtle scanline/noise texture, reflective stat and

@@ -24,6 +24,7 @@ These actions change real scheduler, I/O, socket or allocator state:
 | Engine timer slack | post-specialize | `PR_SET_TIMERSLACK` on the native engine thread (per-thread; game threads unchanged) |
 | Socket tuning | post-specialize | `TCP_NODELAY`, `TCP_QUICKACK`, larger `SO_RCVBUF`/`SO_SNDBUF` |
 | Allocator tuning | post-specialize | `M_DECAY_TIME=0` for BATTERY SAVER; `-1` retention on Android 15+ |
+| Aggressive performance mode | pre-specialize (root) | CPU/GPU governor, scheduler, memory, I/O, FPSGO, SurfaceFlinger and Mali tweaks (best-effort) |
 | Adaptive thermal relief | post-specialize | relaxes thread priorities and doubles the sampling interval when hot |
 | Frame/input adaptation | post-specialize | jitter and main-thread stalls widen the worker gap |
 
@@ -167,8 +168,8 @@ the GitHub release must contain the ZIP referenced by `zipUrl`. Update
 
 Files are installed in the module directory:
 
-- `config/config.json` — global switches (`auto_add_games` and
-  `show_active_notification` included), selected
+- `config/config.json` — global switches (`auto_add_games`,
+  `show_active_notification` and `aggressive_mode` included), selected
   profile, log level, per-game profile overrides.
 - `config/profiles.json` — the eight profile definitions.
 - `config/whitelist.txt` — extra game packages.
