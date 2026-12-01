@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.3 (10003)
+- Added automatic game registration: the native pre-specialize hook recognises
+  installed games by conservative package hints or read-only APK engine markers
+  and saves them once to `config/auto_games.txt`.
+- Auto-added packages are merged into the effective whitelist, so launch
+  priority applies on the first launch; `/proc/self/maps` still gates in-game
+  tweaks after specialization.
+- Added the `auto_add_games` config switch and a WebUI panel that lists saved
+  packages.
+- Updated release metadata for v1.0.3. No game memory, hook, boot script or
+  driver/thermal boundary changed.
+
 ## v1.0.2 (10002)
 - Added Unreal `TaskGraph` and Unity job-queue worker thread names to the
   deprioritization matcher.
