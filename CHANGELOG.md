@@ -1,8 +1,21 @@
+# Changelog
+
+## v1.0.12 (10012)
+- Added optional **Combo Mode**: the native Zygisk engine plus a reversible
+  global shell layer applied from `service.sh`.
+- Combo shell can tune VM writeback (`dirty_*`, `vfs_cache_pressure`), block I/O
+  (`scheduler`, `read_ahead_kb` on internal disks) and TCP buffers/fastopen.
+  It never touches CPU/GPU clocks, governors, thermal limits, vendor scheduler
+  nodes, GPU drivers or game memory.
+- Every changed value is recorded in `config/combo_state.tsv` and restored when
+  Combo Mode is turned off or the module is uninstalled.
+- Added a WebUI **Combo Layer** panel with a master switch, per-group switches
+  and a live status readout. Combo Mode is **OFF by default**.
+- Rebuilt the Zygisk native library and repackaged the flashable ZIP.
+
 ## v1.0.11 (10011)
 - Added installed-app picker in WebUI for adding apps/games to the manual list.
 - Updated module metadata and WebUI version to v1.0.11.
-
-# Changelog
 
 ## v1.0.10 (10010)
 - Added a **Platform Interfaces** WebUI panel and native status reporting for
