@@ -2,7 +2,7 @@
 
 **Powered by CJ7**  
 **Zygisk Native Gaming Engine**  
-Version 1.0.9 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
+Version 1.0.11 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
 
 GAMING TWEAK is a Zygisk native gaming module that applies real in-process
 tweaks and keeps telemetry only where the Android sandbox offers no safe lever.
@@ -24,7 +24,6 @@ These actions change real scheduler, I/O, socket or allocator state:
 | Engine timer slack | post-specialize | `PR_SET_TIMERSLACK` on the native engine thread (per-thread; game threads unchanged) |
 | Socket tuning | post-specialize | `TCP_NODELAY`, `TCP_QUICKACK`, larger `SO_RCVBUF`/`SO_SNDBUF` |
 | Allocator tuning | post-specialize | `M_DECAY_TIME=0` for BATTERY SAVER; `-1` retention on Android 15+ |
-| Aggressive performance mode | pre-specialize (root) | CPU/GPU governor, scheduler, memory, I/O, FPSGO, SurfaceFlinger and Mali tweaks (best-effort) |
 | Adaptive thermal relief | post-specialize | relaxes thread priorities and doubles the sampling interval when hot |
 | Frame/input adaptation | post-specialize | jitter and main-thread stalls widen the worker gap |
 
@@ -84,6 +83,27 @@ notification policy, or run a shell script. On Android 13+ (API 33+) the game
 must have `POST_NOTIFICATIONS` granted; if it is denied, the module reports
 `SKIPPED` and no notification is posted. If no public Component context bridge
 is available on a ROM, it reports `NOT SUPPORTED` instead of faking success.
+
+## Platform interfaces (v1.0.11)
+
+The WebUI now has a **Platform Interfaces** panel and logcat reports the same
+statuses. Direct control of vendor/kernel interfaces is deliberately not faked:
+
+| Requested feature | Status | What GAMING TWEAK actually does |
+|-------------------|--------|---------------------------------|
+| FPSGO | `NOT SUPPORTED` | Detects FPSGO nodes read-only; never writes MediaTek vendor scheduler nodes. |
+| Game Preload | `OK` | Advisory `madvise(MADV_WILLNEED)` on already-mapped executable engine libraries; no game memory writes. |
+| Governor Settings | `NOT SUPPORTED` | Reads CPU/GPU governor values when visible; never writes sysfs or forces clocks. |
+| Scheduler Tuning | `OK` | Gates worker nice, broaden-only affinity and I/O priority with `scheduler_tuning`. |
+| SurfaceFlinger Latency | `NOT SUPPORTED` | SurfaceFlinger is a system compositor; only AChoreographer telemetry is observed. |
+| GPU Mali Scheduling | `NOT SUPPORTED` | Detects Mali nodes read-only; never changes the Mali driver scheduler. |
+
+Both new switches are in `config/config.json` and the WebUI feature matrix:
+
+- `scheduler_tuning` — disables the worker/affinity/I/O-priority pass while the
+  pre-specialize launch priority remains unchanged.
+- `game_preload` — disables the advisory page warm-up. It is skipped
+  (`SKIPPED`) when no matching engine mapping exists.
 
 ## Telemetry (no safe in-process lever)
 
@@ -145,7 +165,7 @@ If a feature cannot be changed safely, it reports `NOT SUPPORTED` and explains w
 ## Installation
 
 1. Install Magisk with Zygisk enabled, then reboot.
-2. Flash `GAMING-TWEAK-v1.0.9.zip` in Magisk.
+2. Flash `GAMING-TWEAK-v1.0.11.zip` in Magisk.
 3. Reboot and start a game. The first launch auto-adds a confirmed game.
 4. Watch logs: `adb logcat -s GamingTweak`
 
@@ -168,8 +188,8 @@ the GitHub release must contain the ZIP referenced by `zipUrl`. Update
 
 Files are installed in the module directory:
 
-- `config/config.json` — global switches (`auto_add_games`,
-  `show_active_notification` and `aggressive_mode` included), selected
+- `config/config.json` — global switches (`auto_add_games` and
+  `show_active_notification` included), selected
   profile, log level, per-game profile overrides.
 - `config/profiles.json` — the eight profile definitions.
 - `config/whitelist.txt` — extra game packages.
@@ -191,12 +211,12 @@ cd GAMING-TWEAK
 ```
 
 The script produces `zygisk/arm64-v8a.so` and
-`../GAMING-TWEAK-v1.0.9.zip`, then verifies ELF architecture and the exported
+`../GAMING-TWEAK-v1.0.11.zip`, then verifies ELF architecture and the exported
 `zygisk_module_entry` symbol. On conventional x86_64 hosts it uses the NDK
 clang wrapper; on ARM64 hosts it uses the system clang with the official NDK
 sysroot and static NDK runtime libraries.
 
-All native code is unified in `native/tweak_engine.cpp`; build scripts no
+All native code is unified in `native/engine_performance.cpp`; build scripts no
 longer glob multiple `.cpp` files. Public declarations stay in `include/`.
 
 CMake alternative:
@@ -229,7 +249,7 @@ GAMING-TWEAK/
 ├── config/            # config.json, profiles.json, whitelist.txt, blacklist.txt, auto_games.txt, manual_games.txt
 ├── webroot/           # premium dark-purple glass WebUI
 ├── zygisk/arm64-v8a.so
-├── native/            # single unified tweak_engine.cpp source
+├── native/            # single unified engine_performance.cpp source
 ├── include/           # public headers + official zygisk.hpp
 ├── jni/CMakeLists.txt
 ├── META-INF/com/google/android/

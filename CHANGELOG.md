@@ -1,15 +1,22 @@
+## v1.0.11 (10011)
+- Added installed-app picker in WebUI for adding apps/games to the manual list.
+- Updated module metadata and WebUI version to v1.0.11.
+
 # Changelog
 
 ## v1.0.10 (10010)
-- Added aggressive performance mode (root-level, best-effort): CPU/GPU governor,
-  scheduler tuning, memory swappiness/cache pressure, I/O scheduler, FPSGO,
-  SurfaceFlinger latency properties, and GPU Mali scheduling.
-- Added `aggressive_mode` config switch and WebUI toggle.
-- Renamed native source to `tweak_engine.cpp`.
-- Hardened package validation (lowercase, length, dot rules) and notification
-  icon fallback.
-- Network telemetry now aggregates IPv4 and IPv6.
-- WebUI neon dark-purple runtime styling.
+- Added a **Platform Interfaces** WebUI panel and native status reporting for
+  FPSGO, Game Preload, Governor Settings, Scheduler Tuning, SurfaceFlinger
+  latency and GPU Mali scheduling.
+- Added `scheduler_tuning`, a safe switch that gates worker nice,
+  broaden-only affinity and I/O priority while leaving the pre-specialize launch
+  priority intact.
+- Added `game_preload`, an advisory `madvise(MADV_WILLNEED)` pass over
+  already-mapped executable engine libraries. It never writes game memory and
+  reports `OK`, `SKIPPED` or `NOT SUPPORTED` truthfully.
+- FPSGO, governor writes, SurfaceFlinger latency control and Mali scheduler
+  control remain `NOT SUPPORTED`: nodes are detected/read-only and never written.
+- Updated release metadata for v1.0.10.
 
 ## v1.0.9 (10009)
 - Refined the WebUI into a more realistic glass control surface: layered bevel
@@ -60,7 +67,7 @@
 
 ## v1.0.5 (10005)
 - Consolidated every native implementation from `native/` into a single
-  translation unit, `native/tweak_engine.cpp`.
+  translation unit, `native/engine_performance.cpp`.
 - `build.sh` and `jni/CMakeLists.txt` now compile only that unified source;
   the old per-topic `.cpp` files were removed. Headers remain in `include/`.
 - No behavior, safety boundary, config key or WebUI control changed.
