@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.0.5 (10005)
+- Consolidated every native implementation from `native/` into a single
+  translation unit, `native/engine_performance.cpp`.
+- `build.sh` and `jni/CMakeLists.txt` now compile only that unified source;
+  the old per-topic `.cpp` files were removed. Headers remain in `include/`.
+- No behavior, safety boundary, config key or WebUI control changed.
+- Updated release metadata for v1.0.5.
+
+## v1.0.4 (10004)
+- Added a one-shot Android notification when a confirmed game starts and the
+  native in-process tweaks are armed. It shows package, engine and profile.
+- Added `show_active_notification` config switch and the WebUI control
+  **Notifikasi Tweak Aktif**.
+- The notification bridge uses public Android APIs from a short native thread;
+  no game hooks, memory edits, shell scripts or notification-policy changes.
+  Android 13+ permission denial is reported as `SKIPPED`, and a missing public
+  context bridge is reported as `NOT SUPPORTED`.
+- Updated release metadata for v1.0.4.
+
 ## v1.0.3 (10003)
 - Added automatic game registration: the native pre-specialize hook recognises
   installed games by conservative package hints or read-only APK engine markers
