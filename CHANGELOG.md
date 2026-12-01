@@ -49,7 +49,7 @@
 
 ## v1.0.5 (10005)
 - Consolidated every native implementation from `native/` into a single
-  translation unit, `native/engine_performance.cpp`.
+  translation unit, `native/tweak_engine.cpp`.
 - `build.sh` and `jni/CMakeLists.txt` now compile only that unified source;
   the old per-topic `.cpp` files were removed. Headers remain in `include/`.
 - No behavior, safety boundary, config key or WebUI control changed.

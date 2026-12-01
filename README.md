@@ -195,7 +195,7 @@ The script produces `zygisk/arm64-v8a.so` and
 clang wrapper; on ARM64 hosts it uses the system clang with the official NDK
 sysroot and static NDK runtime libraries.
 
-All native code is unified in `native/engine_performance.cpp`; build scripts no
+All native code is unified in `native/tweak_engine.cpp`; build scripts no
 longer glob multiple `.cpp` files. Public declarations stay in `include/`.
 
 CMake alternative:
@@ -228,7 +228,7 @@ GAMING-TWEAK/
 ├── config/            # config.json, profiles.json, whitelist.txt, blacklist.txt, auto_games.txt, manual_games.txt
 ├── webroot/           # premium dark-purple glass WebUI
 ├── zygisk/arm64-v8a.so
-├── native/            # single unified engine_performance.cpp source
+├── native/            # single unified tweak_engine.cpp source
 ├── include/           # public headers + official zygisk.hpp
 ├── jni/CMakeLists.txt
 ├── META-INF/com/google/android/
