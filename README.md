@@ -2,7 +2,7 @@
 
 **Powered by CJ7**  
 **Zygisk Native Gaming Engine**  
-Version 1.0.12 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
+Version 1.0.13 · Module ID `gaming_tweak` · ARM64-v8a · Android 10–17 (API 29+)
 
 GAMING TWEAK is a Zygisk native gaming module that applies real in-process
 tweaks and keeps telemetry only where the Android sandbox offers no safe lever.
@@ -196,7 +196,7 @@ If a feature cannot be changed safely, it reports `NOT SUPPORTED` and explains w
 ## Installation
 
 1. Install Magisk with Zygisk enabled, then reboot.
-2. Flash `GAMING-TWEAK-v1.0.12.zip` in Magisk.
+2. Flash `GAMING-TWEAK-v1.0.13.zip` in Magisk.
 3. Reboot and start a game. The first launch auto-adds a confirmed game.
 4. Watch logs: `adb logcat -s GamingTweak`
 5. Optional: open the WebUI and enable **Combo Mode**, then reboot. Without it
@@ -244,7 +244,7 @@ cd GAMING-TWEAK
 ```
 
 The script produces `zygisk/arm64-v8a.so` and
-`../GAMING-TWEAK-v1.0.12.zip`, then verifies ELF architecture and the exported
+`GAMING-TWEAK-v1.0.13.zip`, then verifies ELF architecture and the exported
 `zygisk_module_entry` symbol. On conventional x86_64 hosts it uses the NDK
 clang wrapper; on ARM64 hosts it uses the system clang with the official NDK
 sysroot and static NDK runtime libraries.

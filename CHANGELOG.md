@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.13 (10013)
+- Rebuilt the ARM64-v8a Zygisk native library from source.
+- Updated module metadata, WebUI version labels, update URL, and flashable ZIP
+  references for v1.0.13.
+- Preserved the existing Zygisk and optional Combo Mode behavior.
+
 ## v1.0.12 (10012)
 - Added optional **Combo Mode**: the native Zygisk engine plus a reversible
   global shell layer applied from `service.sh`.
